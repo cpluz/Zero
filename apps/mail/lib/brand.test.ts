@@ -7,6 +7,7 @@ describe('readBrand', () => {
     expect(brand.name).toBe('Zero');
     expect(brand.feedbackUrl).toBe('https://feedback.0.email');
     expect(brand.showLanding).toBe(true);
+    expect(brand.mailboxSignIn).toBe(false);
   });
 
   it('reads a custom brand', () => {
@@ -15,12 +16,14 @@ describe('readBrand', () => {
       VITE_PUBLIC_BRAND_DESCRIPTION: 'Business email by Cpluz',
       VITE_PUBLIC_BRAND_FEEDBACK_URL: 'none',
       VITE_PUBLIC_BRAND_SHOW_LANDING: 'false',
+      VITE_PUBLIC_BRAND_MAILBOX_SIGN_IN: 'true',
     });
     expect(brand).toEqual({
       name: 'Cpluz Mail',
       description: 'Business email by Cpluz',
       feedbackUrl: null,
       showLanding: false,
+      mailboxSignIn: true,
     });
   });
 

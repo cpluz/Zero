@@ -5,6 +5,7 @@ export interface Brand {
   description: string;
   feedbackUrl: string | null;
   showLanding: boolean;
+  mailboxSignIn: boolean;
 }
 
 const DEFAULT_DESCRIPTION =
@@ -41,6 +42,7 @@ export const readBrand = (env: BrandEnv): Brand => ({
   description: readString(env, 'VITE_PUBLIC_BRAND_DESCRIPTION') ?? DEFAULT_DESCRIPTION,
   feedbackUrl: readUrl(env, 'VITE_PUBLIC_BRAND_FEEDBACK_URL', 'https://feedback.0.email'),
   showLanding: readFlag(env, 'VITE_PUBLIC_BRAND_SHOW_LANDING', true),
+  mailboxSignIn: readFlag(env, 'VITE_PUBLIC_BRAND_MAILBOX_SIGN_IN', false),
 });
 
 export const brand = readBrand(import.meta.env);

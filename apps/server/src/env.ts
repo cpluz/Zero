@@ -95,6 +95,14 @@ export type ZeroEnv = {
   CREDENTIALS_ENCRYPTION_KEYS?: string;
   /** `'true'` enables adding IMAP/SMTP connections. */
   IMAP_ENABLED?: string;
+  /** Cpluz fork: sign in with a hosted mailbox. See docs/cpluz-fork.md. */
+  CPLUZ_MAILBOX_SIGN_IN?: string;
+  CPLUZ_PLATFORM_URL?: string;
+  CPLUZ_PLATFORM_MAIL_TOKEN?: string;
+  CPLUZ_MAIL_IMAP_HOST?: string;
+  CPLUZ_MAIL_IMAP_PORT?: string;
+  CPLUZ_MAIL_SMTP_HOST?: string;
+  CPLUZ_MAIL_SMTP_PORT?: string;
   /**
    * `'false'` disables IMAP IDLE push (mailboxes then only poll every minute). IDLE runs
    * only while the user is active, on servers that advertise the IDLE capability.

@@ -1,4 +1,5 @@
 import { ArrowLeft, ChevronDown, ExternalLink, TriangleAlert } from 'lucide-react';
+import { MailboxSignInForm } from '@/components/cpluz/mailbox-sign-in-form';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Suspense, useEffect, useState, type ReactNode } from 'react';
 import { PixelatedBackground } from '@/components/home/pixelated-bg';
@@ -290,7 +291,11 @@ function LoginClientContent({ providers, isProd }: LoginClientProps) {
 
             <ErrorMessage />
 
-            {!hasMissingRequiredProviders && (
+            {brand.mailboxSignIn && (
+              <MailboxSignInForm onSignedIn={() => window.location.assign('/mail/inbox')} />
+            )}
+
+            {!brand.mailboxSignIn && !hasMissingRequiredProviders && (
               <div className="flex w-full flex-col gap-2">
                 {sortedProviders.map(
                   (provider) =>
