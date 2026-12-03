@@ -223,7 +223,7 @@ export function NavMain({ items }: NavMainProps) {
                   </p>
                 ) : null
               ) : (
-                <div className="bg-muted-foreground/50 mx-2 mb-4 mt-2 h-[0.5px] dark:bg-[#262626]" />
+                <div className="bg-muted-foreground/50 mx-2 mt-2 mb-4 h-[0.5px] dark:bg-[#262626]" />
               )}
               <div className="z-20 space-y-1 pb-2">
                 {section.items.map((item) => (

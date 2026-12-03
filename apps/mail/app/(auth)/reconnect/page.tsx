@@ -60,7 +60,7 @@ export default function ReconnectPage() {
             Your email connection is missing the permission needed to stay connected. Sign in to the
             same account and approve access again so we can securely refresh your connection.
           </p>
-          {email && <p className="break-all text-sm font-medium">{email}</p>}
+          {email && <p className="text-sm font-medium break-all">{email}</p>}
         </div>
         {!validProvider || !loginHint ? (
           <Alert className="border-orange-500/40 bg-orange-500/10 text-orange-300">
