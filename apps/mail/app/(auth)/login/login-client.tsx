@@ -152,13 +152,15 @@ function LoginClientContent({ providers, isProd }: LoginClientProps) {
           <Link to="/" className="relative bottom-0.5 flex items-center gap-2">
             <img src="/white-icon.svg" alt={brand.name} width={22} height={22} />
           </Link>
-          <Link
-            to="/"
-            className="flex items-center gap-1 text-sm text-[#B7B7B7] transition-colors hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to home
-          </Link>
+          {brand.showLanding ? (
+            <Link
+              to="/"
+              className="flex items-center gap-1 text-sm text-[#B7B7B7] transition-colors hover:text-white"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to home
+            </Link>
+          ) : null}
         </nav>
       </header>
 
