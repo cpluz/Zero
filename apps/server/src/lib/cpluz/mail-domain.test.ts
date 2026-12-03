@@ -34,7 +34,7 @@ describe('isMailDomainEnabled', () => {
     const fetcher = respond(200, { enabled: true });
     await expect(isMailDomainEnabled('example.com', platform, fetcher)).resolves.toBe(true);
     const [url, init] = (fetcher as unknown as ReturnType<typeof vi.fn>).mock.calls[0]!;
-    expect(url).toBe('https://cpluz.com/v1/internal/mail/domains/example.com');
+    expect(url).toBe('https://cpluz.com/v1/internal/mail/domain-status?domain=example.com');
     expect(init.headers.Authorization).toBe('Bearer secret');
   });
 
@@ -44,12 +44,9 @@ describe('isMailDomainEnabled', () => {
     ).resolves.toBe(false);
   });
 
-  it('returns false for an unknown domain', async () => {
-    await expect(isMailDomainEnabled('example.com', platform, respond(404))).resolves.toBe(false);
-  });
-
   it.each([
     ['a server error', respond(500)],
+    ['a missing route', respond(404)],
     ['a rejected token', respond(401)],
     ['an invalid body', respond(200, { enabled: 'yes' })],
     [

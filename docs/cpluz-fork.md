@@ -56,7 +56,7 @@ sequenceDiagram
   participant M as WHM mail server
   U->>Z: POST /api/auth/sign-in/mailbox {email, password}
   Z->>Z: rate limit (10 per email, 30 per IP, per 10 min)
-  Z->>P: GET /v1/internal/mail/domains/{domain}
+  Z->>P: GET /v1/internal/mail/domain-status?domain=…
   P-->>Z: {enabled}
   Z->>M: IMAP + SMTP login
   Z->>Z: find or create user, save IMAP connection (password encrypted)
@@ -70,8 +70,9 @@ sequenceDiagram
 
 Platform contract (the platform implements it):
 
-- `GET /v1/internal/mail/domains/{domain}` with `Authorization: Bearer <CPLUZ_PLATFORM_MAIL_TOKEN>`.
-- `200 {"enabled": true|false}`, or `404` for an unknown domain. Anything else counts as unavailable.
+- `GET /v1/internal/mail/domain-status?domain=<domain>` with `Authorization: Bearer <CPLUZ_PLATFORM_MAIL_TOKEN>`.
+- `200 {"enabled": true|false}`; an unknown domain is `false`. Anything else counts as unavailable.
+- Implemented in [cpluz/platform](https://github.com/cpluz/platform) (`lib/mailhosting/http.ts`); the token is the platform's `CPLUZ_MAIL_INTERNAL_TOKEN`.
 
 Server variables (all required when the flag is `true`; the server refuses to start otherwise):
 

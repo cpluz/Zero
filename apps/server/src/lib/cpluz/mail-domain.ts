@@ -22,15 +22,15 @@ export class PlatformUnavailableError extends Error {
 
 /**
  * Asks the cpluz platform whether `domain` has Cpluz Mail turned on.
- * Contract: GET {platformUrl}/v1/internal/mail/domains/{domain}, Bearer token;
- * 200 `{ "enabled": boolean }`, 404 when the domain is unknown.
+ * Contract: GET {platformUrl}/v1/internal/mail/domain-status?domain={domain}, Bearer token;
+ * 200 `{ "enabled": boolean }` (false for an unknown domain). Anything else is unavailable.
  */
 export const isMailDomainEnabled = async (
   domain: string,
   platform: { url: string; token: string },
   fetcher: typeof fetch = fetch,
 ): Promise<boolean> => {
-  const url = `${platform.url}/v1/internal/mail/domains/${encodeURIComponent(domain)}`;
+  const url = `${platform.url}/v1/internal/mail/domain-status?domain=${encodeURIComponent(domain)}`;
   let response: Response;
   try {
     response = await fetcher(url, {
@@ -41,7 +41,6 @@ export const isMailDomainEnabled = async (
     throw new PlatformUnavailableError('Could not reach the cpluz platform', { cause: error });
   }
 
-  if (response.status === 404) return false;
   if (!response.ok)
     throw new PlatformUnavailableError(`cpluz platform answered ${response.status}`);
 
