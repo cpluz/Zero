@@ -1,12 +1,12 @@
 {
-  "name": "Zero",
-  "short_name": "0",
-  "description": "Zero - the first open source email app that puts your privacy and safety first.",
+  "name": "Cpluz Mail",
+  "short_name": "Cpluz Mail",
+  "description": "Business email by Cpluz.",
   "scope": "/",
   "start_url": "/mail/inbox",
   "display": "standalone",
-  "background_color": "#000",
-  "theme_color": "#fff",
+  "background_color": "#ffffff",
+  "theme_color": "#28ace2",
   "icons": [
     {
       "src": "/icons-pwa/icon-512.png",
