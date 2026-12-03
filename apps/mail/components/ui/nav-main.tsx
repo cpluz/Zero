@@ -21,6 +21,7 @@ import { useCallback, useRef } from 'react';
 import { BASE_URL } from '@/lib/constants';
 import { useQueryState } from 'nuqs';
 import { Plus } from 'lucide-react';
+import { brand } from '@/lib/brand';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import * as React from 'react';
@@ -195,15 +196,17 @@ export function NavMain({ items }: NavMainProps) {
               <OldPhone className="relative mr-2.5 h-2 w-2 fill-[#8F8F8F]" />
               <p className="relative bottom-0.5 mt-0.5 truncate text-[13px]">Live Support</p>
             </SidebarMenuButton>
-            <NavItem
-              key={'feedback'}
-              isActive={isUrlActive('https://feedback.0.email')}
-              href={'https://feedback.0.email'}
-              url={'https://feedback.0.email'}
-              icon={MessageSquare}
-              target={'_blank'}
-              title={m['navigation.sidebar.feedback']()}
-            />
+            {brand.feedbackUrl ? (
+              <NavItem
+                key={'feedback'}
+                isActive={isUrlActive(brand.feedbackUrl)}
+                href={brand.feedbackUrl}
+                url={brand.feedbackUrl}
+                icon={MessageSquare}
+                target={'_blank'}
+                title={m['navigation.sidebar.feedback']()}
+              />
+            ) : null}
           </>
         ) : null}
         {items.map((section) => (
@@ -220,7 +223,7 @@ export function NavMain({ items }: NavMainProps) {
                   </p>
                 ) : null
               ) : (
-                <div className="bg-muted-foreground/50 mx-2 mt-2 mb-4 h-[0.5px] dark:bg-[#262626]" />
+                <div className="bg-muted-foreground/50 mx-2 mb-4 mt-2 h-[0.5px] dark:bg-[#262626]" />
               )}
               <div className="z-20 space-y-1 pb-2">
                 {section.items.map((item) => (

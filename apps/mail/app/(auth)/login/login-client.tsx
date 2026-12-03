@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { signIn } from '@/lib/auth-client';
 import { motion } from 'motion/react';
 import { useQueryState } from 'nuqs';
+import { brand } from '@/lib/brand';
 import { toast } from 'sonner';
 
 interface EnvVarStatus {
@@ -51,14 +52,14 @@ const getProviderIcon = (providerId: string, className?: string): ReactNode => {
         <>
           <img
             src="/white-icon.svg"
-            alt="Zero"
+            alt={brand.name}
             width={15}
             height={15}
             className="mr-2 hidden dark:block"
           />
           <img
             src="/black-icon.svg"
-            alt="Zero"
+            alt={brand.name}
             width={15}
             height={15}
             className="mr-2 block dark:hidden"
@@ -139,7 +140,7 @@ function LoginClientContent({ providers, isProd }: LoginClientProps) {
   return (
     <main className="relative flex min-h-screen w-full flex-col overflow-hidden bg-[#0F0F0F] text-white">
       <PixelatedBackground
-        className="pointer-events-none absolute top-[-40px] left-1/2 z-0 h-auto w-screen min-w-[1920px] -translate-x-1/2 object-cover"
+        className="pointer-events-none absolute left-1/2 top-[-40px] z-0 h-auto w-screen min-w-[1920px] -translate-x-1/2 object-cover"
         style={{
           mixBlendMode: 'screen',
           maskImage: 'linear-gradient(to bottom, black, transparent)',
@@ -149,7 +150,7 @@ function LoginClientContent({ providers, isProd }: LoginClientProps) {
       <header className="relative z-10 flex w-full justify-center px-4 pt-6">
         <nav className="flex w-full max-w-4xl items-center justify-between rounded-xl border-t border-[#2A2A2A] bg-[#1E1E1E] p-3 px-6">
           <Link to="/" className="relative bottom-0.5 flex items-center gap-2">
-            <img src="/white-icon.svg" alt="Zero" width={22} height={22} />
+            <img src="/white-icon.svg" alt={brand.name} width={22} height={22} />
           </Link>
           <Link
             to="/"
@@ -239,7 +240,7 @@ function LoginClientContent({ providers, isProd }: LoginClientProps) {
                             {provider.envVarStatus.map((envVar) => (
                               <div key={envVar.name} className="flex items-start">
                                 <div
-                                  className={`mt-1.5 mr-2 h-2 w-2 rounded-full ${!envVar.set ? 'bg-red-500' : 'bg-green-500'}`}
+                                  className={`mr-2 mt-1.5 h-2 w-2 rounded-full ${!envVar.set ? 'bg-red-500' : 'bg-green-500'}`}
                                 />
                                 <div className="flex-1">
                                   <div className="flex items-center">
@@ -310,16 +311,18 @@ function LoginClientContent({ providers, isProd }: LoginClientProps) {
         </div>
       </section>
 
-      <footer className="relative z-10 w-full px-6 pb-6">
-        <div className="mx-auto flex max-w-4xl items-center justify-center gap-6 text-xs text-[#B7B7B7]/60">
-          <Link to="/terms" className="transition-colors hover:text-white">
-            Terms of Service
-          </Link>
-          <Link to="/privacy" className="transition-colors hover:text-white">
-            Privacy Policy
-          </Link>
-        </div>
-      </footer>
+      {brand.showLanding ? (
+        <footer className="relative z-10 w-full px-6 pb-6">
+          <div className="mx-auto flex max-w-4xl items-center justify-center gap-6 text-xs text-[#B7B7B7]/60">
+            <Link to="/terms" className="transition-colors hover:text-white">
+              Terms of Service
+            </Link>
+            <Link to="/privacy" className="transition-colors hover:text-white">
+              Privacy Policy
+            </Link>
+          </div>
+        </footer>
+      ) : null}
     </main>
   );
 }

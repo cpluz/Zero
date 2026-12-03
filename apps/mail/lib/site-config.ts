@@ -1,6 +1,6 @@
-const TITLE = 'Zero';
-const DESCRIPTION =
-  'Experience email the way you want with 0 - the first open source email app that puts your privacy and safety first.';
+import { brand } from '@/lib/brand';
+const TITLE = brand.name;
+const DESCRIPTION = brand.description;
 
 export const siteConfig = {
   title: TITLE,
@@ -8,7 +8,7 @@ export const siteConfig = {
   icons: {
     icon: '/favicon.ico',
   },
-  applicationName: 'Zero',
+  applicationName: TITLE,
   creator: '@nizzyabi @bruvimtired @ripgrim @needleXO @dakdevs @mrgsub',
   openGraph: {
     title: TITLE,

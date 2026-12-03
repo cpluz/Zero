@@ -3,6 +3,7 @@ import { ComposerIconButton } from './ai-chat/chat-composer';
 import { useVoice } from '@/providers/voice-provider';
 import { useSession } from '@/lib/auth-client';
 import { useQueryState } from 'nuqs';
+import { brand } from '@/lib/brand';
 
 export function VoiceButton() {
   const { data: session } = useSession();
@@ -14,7 +15,7 @@ export function VoiceButton() {
   if (status !== 'connected') {
     return (
       <ComposerIconButton
-        title="Talk to Zero"
+        title={`Talk to ${brand.name}`}
         onClick={() =>
           startConversation({ hasOpenEmail: !!threadId, currentThreadId: threadId || null })
         }
