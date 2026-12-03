@@ -1,0 +1,45 @@
+name: Cpluz - sync upstream Zero
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: cpluz-sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'cpluz/Zero'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+      MIRROR_BRANCH: main
+      PRODUCT_BRANCH: cpluz
+    steps:
+      - name: Fast-forward mirror branch from Mail-0/Zero
+        run: |
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/merge-upstream" \
+            -f branch="${MIRROR_BRANCH}" --jq '.message'
+
+      - name: Open PR into product branch when upstream has new commits
+        run: |
+          ahead=$(gh api "repos/${GITHUB_REPOSITORY}/compare/${PRODUCT_BRANCH}...${MIRROR_BRANCH}" --jq '.ahead_by')
+          echo "Upstream commits not yet in ${PRODUCT_BRANCH}: ${ahead}"
+          if [ "${ahead}" = "0" ]; then exit 0; fi
+
+          open=$(gh pr list --repo "${GITHUB_REPOSITORY}" --base "${PRODUCT_BRANCH}" --head "${MIRROR_BRANCH}" --state open --json number --jq 'length')
+          if [ "${open}" != "0" ]; then
+            echo "Sync PR already open; it now includes the new commits."
+            exit 0
+          fi
+
+          gh pr create --repo "${GITHUB_REPOSITORY}" \
+            --base "${PRODUCT_BRANCH}" --head "${MIRROR_BRANCH}" \
+            --title "Sync upstream Zero ($(date -u +%Y-%m-%d))" \
+            --body "Brings ${ahead} new commits from Mail-0/Zero into \`${PRODUCT_BRANCH}\`. Review, test, then merge with a merge commit (not squash), so later syncs stay clean."

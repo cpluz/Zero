@@ -11,6 +11,7 @@ import { createAuthMiddleware, phoneNumber, jwt, bearer, mcp } from 'better-auth
 import { type Account, betterAuth, type BetterAuthOptions } from 'better-auth';
 import { getBrowserTimezone, isValidTimezone } from './timezones';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { cpluzMailboxSignIn } from './cpluz/mailbox-sign-in';
 import { clearMailboxChatData } from './chat-attachments';
 import { getSocialProviders } from './auth-providers';
 import { getAuthRecoveryURL } from './auth-recovery';
@@ -173,6 +174,7 @@ export const createAuth = () => {
       }),
       jwt(),
       bearer(),
+      cpluzMailboxSignIn(),
       phoneNumber({
         sendOTP: async ({ code, phoneNumber }) => {
           await twilioClient.messages

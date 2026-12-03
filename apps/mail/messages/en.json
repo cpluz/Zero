@@ -455,8 +455,8 @@
         "customPromptPlaceholder": "Enter your custom prompt for the AI...",
         "customPromptDescription": "Customize how the AI writes your email replies. This will be added to the base prompt.",
         "noResultsFound": "No results found",
-        "zeroSignature": "Zero Signature",
-        "zeroSignatureDescription": "Add a Zero signature to your emails.",
+        "zeroSignature": "App Signature",
+        "zeroSignatureDescription": "Add the app signature to your emails.",
         "defaultEmailAlias": "Default Email Alias",
         "selectDefaultEmail": "Select default email",
         "defaultEmailDescription": "This email will be used as the default 'From' address when composing new emails",
@@ -467,7 +467,7 @@
       },
       "connections": {
         "title": "Email Connections",
-        "description": "Connect your email accounts to Zero.",
+        "description": "Connect your email accounts.",
         "disconnectTitle": "Disconnect Email Account",
         "disconnectDescription": "Are you sure you want to disconnect this email?",
         "cancel": "Cancel",
@@ -630,7 +630,7 @@
       },
       "ai": {
         "title": "AI",
-        "description": "Choose what Zero does with new mail, which labels it applies, and how it writes."
+        "description": "Choose what the assistant does with new mail, which labels it applies, and how it writes."
       }
     },
     "createEmail": {
@@ -691,6 +691,6 @@
   "errorMessages": {
     "required_scopes_missing": "We're missing the permissions needed to craft your full experience. Please sign in again and allow the requested access.",
     "early_access_required": "Early access is required to log in",
-    "unauthorized": "Zero could not load your data from the 3rd party provider. Please try again."
+    "unauthorized": "Could not load your data from the email provider. Please try again."
   }
 }

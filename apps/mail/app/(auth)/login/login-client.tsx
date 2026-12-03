@@ -1,4 +1,5 @@
 import { ArrowLeft, ChevronDown, ExternalLink, TriangleAlert } from 'lucide-react';
+import { MailboxSignInForm } from '@/components/cpluz/mailbox-sign-in-form';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Suspense, useEffect, useState, type ReactNode } from 'react';
 import { PixelatedBackground } from '@/components/home/pixelated-bg';
@@ -11,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { signIn } from '@/lib/auth-client';
 import { motion } from 'motion/react';
 import { useQueryState } from 'nuqs';
+import { brand } from '@/lib/brand';
 import { toast } from 'sonner';
 
 interface EnvVarStatus {
@@ -51,14 +53,14 @@ const getProviderIcon = (providerId: string, className?: string): ReactNode => {
         <>
           <img
             src="/white-icon.svg"
-            alt="Zero"
+            alt={brand.name}
             width={15}
             height={15}
             className="mr-2 hidden dark:block"
           />
           <img
             src="/black-icon.svg"
-            alt="Zero"
+            alt={brand.name}
             width={15}
             height={15}
             className="mr-2 block dark:hidden"
@@ -149,15 +151,17 @@ function LoginClientContent({ providers, isProd }: LoginClientProps) {
       <header className="relative z-10 flex w-full justify-center px-4 pt-6">
         <nav className="flex w-full max-w-4xl items-center justify-between rounded-xl border-t border-[#2A2A2A] bg-[#1E1E1E] p-3 px-6">
           <Link to="/" className="relative bottom-0.5 flex items-center gap-2">
-            <img src="/white-icon.svg" alt="Zero" width={22} height={22} />
+            <img src="/white-icon.svg" alt={brand.name} width={22} height={22} />
           </Link>
-          <Link
-            to="/"
-            className="flex items-center gap-1 text-sm text-[#B7B7B7] transition-colors hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to home
-          </Link>
+          {brand.showLanding ? (
+            <Link
+              to="/"
+              className="flex items-center gap-1 text-sm text-[#B7B7B7] transition-colors hover:text-white"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to home
+            </Link>
+          ) : null}
         </nav>
       </header>
 
@@ -287,7 +291,11 @@ function LoginClientContent({ providers, isProd }: LoginClientProps) {
 
             <ErrorMessage />
 
-            {!hasMissingRequiredProviders && (
+            {brand.mailboxSignIn && (
+              <MailboxSignInForm onSignedIn={() => window.location.assign('/mail/inbox')} />
+            )}
+
+            {!brand.mailboxSignIn && !hasMissingRequiredProviders && (
               <div className="flex w-full flex-col gap-2">
                 {sortedProviders.map(
                   (provider) =>
@@ -310,16 +318,18 @@ function LoginClientContent({ providers, isProd }: LoginClientProps) {
         </div>
       </section>
 
-      <footer className="relative z-10 w-full px-6 pb-6">
-        <div className="mx-auto flex max-w-4xl items-center justify-center gap-6 text-xs text-[#B7B7B7]/60">
-          <Link to="/terms" className="transition-colors hover:text-white">
-            Terms of Service
-          </Link>
-          <Link to="/privacy" className="transition-colors hover:text-white">
-            Privacy Policy
-          </Link>
-        </div>
-      </footer>
+      {brand.showLanding ? (
+        <footer className="relative z-10 w-full px-6 pb-6">
+          <div className="mx-auto flex max-w-4xl items-center justify-center gap-6 text-xs text-[#B7B7B7]/60">
+            <Link to="/terms" className="transition-colors hover:text-white">
+              Terms of Service
+            </Link>
+            <Link to="/privacy" className="transition-colors hover:text-white">
+              Privacy Policy
+            </Link>
+          </div>
+        </footer>
+      ) : null}
     </main>
   );
 }
